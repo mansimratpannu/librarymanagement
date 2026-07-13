@@ -1,0 +1,16 @@
+{% extends 'librarian/base.html' %}
+{% block title %}Add student{% endblock %}
+{% block content %}
+<div class="card" style="max-width:480px;">
+    <h2>Add student</h2>
+    <p style="color:#555; font-size:14px;">
+        This creates their login. Give them the student ID and password directly &mdash; there's no sign-up page.
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Create account</button>
+        <a href="{% url 'librarian_student_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

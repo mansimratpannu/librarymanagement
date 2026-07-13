@@ -1,0 +1,30 @@
+from django import forms
+from django.contrib.auth.models import User
+from .models import Book
+
+
+class StudentCreateForm(forms.Form):
+    student_id = forms.CharField(max_length=20, label='Student ID (this becomes their username)')
+    full_name = forms.CharField(max_length=200)
+    contact = forms.CharField(max_length=100, required=False)
+    password = forms.CharField(widget=forms.PasswordInput, help_text='Give this to the student along with their ID')
+
+    def clean_student_id(self):
+        student_id = self.cleaned_data['student_id']
+        if User.objects.filter(username=student_id).exists():
+            raise forms.ValidationError('That student ID is already taken.')
+        return student_id
+
+
+class BookForm(forms.ModelForm):
+    num_copies = forms.IntegerField(
+        min_value=1, initial=1,
+        help_text='How many physical copies to add'
+    )
+
+    class Meta:
+        model = Book
+        fields = ['title', 'author', 'isbn', 'pages', 'summary', 'photo', 'category', 'shelf_location']
+        widgets = {
+            'summary': forms.Textarea(attrs={'rows': 4}),
+        }

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Librarian{% endblock %} - Library Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#1a1a1a; color:#eee; margin:0; }
+        header { background:#f4f4f4; color:#222; padding:16px 24px 0; }
+        header h1 { margin:0; font-size:22px; padding-bottom:16px; }
+        .header-top { display:flex; justify-content:space-between; align-items:center; }
+        nav.tabs { display:flex; gap:2px; }
+        nav.tabs a {
+            font-size:14px; font-weight:bold; color:#555; text-decoration:none;
+            background:#e4e4e4; padding:8px 18px; border-radius:6px 6px 0 0;
+            display:flex; align-items:center; gap:6px;
+        }
+        nav.tabs a.active { background:#fff; color:#222; }
+        .tab-badge {
+            background:#dc2626; color:#fff; font-size:10px; border-radius:8px;
+            padding:1px 6px; font-weight:bold;
+        }
+        .logout-form { margin-left:12px; }
+        main { padding:24px; max-width:1000px; margin:0 auto; }
+        .stats-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+        .stat-card { background:#fff; color:#222; border-radius:8px; padding:14px 18px; }
+        .stat-label { font-size:12px; color:#777; text-transform:uppercase; letter-spacing:0.04em; }
+        .stat-value { font-size:22px; font-weight:bold; }
+        .stat-overdue .stat-value, .stat-overdue .stat-label { color:#dc2626; }
+        table { width:100%; border-collapse:collapse; background:#fff; color:#222; border-radius:8px; overflow:hidden; }
+        th, td { padding:10px 14px; text-align:left; border-bottom:1px solid #ddd; }
+        th { background:#eee; }
+        .btn { display:inline-block; padding:6px 12px; border-radius:4px; text-decoration:none; font-size:14px; border:none; cursor:pointer; }
+        .btn-primary { background:#2a2a2a; color:#fff; }
+        .btn-danger { background:#dc2626; color:#fff; }
+        .btn-secondary { background:#555; color:#fff; }
+        form input, form textarea, form select { width:100%; padding:8px; margin:6px 0 14px; border-radius:4px; border:1px solid #ccc; box-sizing:border-box; }
+        .card { background:#fff; color:#222; padding:24px; border-radius:8px; }
+        .messages { list-style:none; padding:0; }
+        .messages li { padding:10px; border-radius:4px; margin-bottom:10px; display:flex; align-items:center; gap:12px; }
+        .messages .success { background:#d1fae5; color:#065f46; }
+        .messages .error { background:#fee2e2; color:#991b1b; }
+        .badge { padding:2px 8px; border-radius:10px; font-size:12px; }
+        .badge-available { background:#d1fae5; color:#065f46; }
+        .badge-issued { background:#fee2e2; color:#991b1b; }
+        .badge-returned { background:#e5e3da; color:#333; }
+        .badge-rejected { background:#fee2e2; color:#991b1b; }
+        .stamp {
+            font-size:11px; font-weight:bold; letter-spacing:0.04em; padding:3px 10px;
+            border-radius:2px; display:inline-block; flex-shrink:0;
+        }
+        .stamp-good { border:2px solid #4a7856; color:#4a7856; }
+        .stamp-bad { border:2px solid #a05c42; color:#a05c42; }
+        .availability-bar-track { width:100px; height:8px; background:#eee; border-radius:4px; overflow:hidden; display:inline-block; vertical-align:middle; }
+        .availability-bar-fill { height:100%; background:#4a7856; }
+        .availability-bar-fill.low { background:#dc2626; }
+        .low-stock-flag { color:#dc2626; margin-left:4px; }
+
+
+
+@media (max-width: 768px) {
+    header { padding:16px 16px 0; }
+    .header-top { flex-direction:row; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; }
+    .header-top h1 { font-size:18px; padding-bottom:8px; }
+    .logout-form { margin-left:0; }
+    .logout-form button { font-size:13px !important; }
+    nav.tabs { flex-wrap:wrap; }
+    nav.tabs a { font-size:13px; padding:8px 12px; }
+    main { padding:16px; }
+    .stats-strip { grid-template-columns:1fr; gap:10px; }
+    .stat-value { font-size:20px; }
+}
+
+@media (max-width: 600px) {
+    table { display:block; }
+    thead, tbody, tr { display:block; width:100%; }
+    th { display:none; }
+    td {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        border-bottom:none;
+        padding:8px 14px;
+    }
+    td::before {
+        content: attr(data-label);
+        font-weight:bold;
+        color:#777;
+        margin-right:12px;
+        flex-shrink:0;
+    }
+    tr {
+        border-bottom:2px solid #ddd;
+        padding:8px 0;
+        background:#fff;
+        margin-bottom:8px;
+        border-radius:6px;
+    }
+    .btn { font-size:13px; padding:6px 10px; }
+}
+    </style>
+
+
+
+
+
+
+</head>
+<body>
+<header>
+    <div class="header-top">
+        <h1>Library Management System &mdash; Librarian</h1>
+        <div style="display:flex; align-items:center;">
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" style="background:none; border:none; color:#333; font-weight:bold; font-size:inherit; cursor:pointer; padding:0;">Log out</button>
+            </form>
+        </div>
+    </div>
+    <nav class="tabs">
+        <a href="{% url 'librarian_book_list' %}" class="{% if request.resolver_match.url_name == 'librarian_book_list' %}active{% endif %}">Books</a>
+        <a href="{% url 'librarian_student_list' %}" class="{% if request.resolver_match.url_name == 'librarian_student_list' %}active{% endif %}">Students</a>
+        <a href="{% url 'librarian_issue_requests' %}" class="{% if request.resolver_match.url_name == 'librarian_issue_requests' %}active{% endif %}">
+            Requests
+            {% if pending_requests_count %}<span class="tab-badge">{{ pending_requests_count }}</span>{% endif %}
+        </a>
+        <a href="{% url 'librarian_request_history' %}" class="{% if request.resolver_match.url_name == 'librarian_request_history' %}active{% endif %}">History</a>
+    </nav>
+</header>
+<main>
+    <div class="stats-strip">
+        <div class="stat-card">
+            <div class="stat-label">Total books</div>
+            <div class="stat-value">{{ total_books_count }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Copies available</div>
+            <div class="stat-value">{{ available_copies_count }}</div>
+        </div>
+        <div class="stat-card stat-overdue">
+            <div class="stat-label">Overdue</div>
+            <div class="stat-value">{{ overdue_count }}</div>
+        </div>
+    </div>
+
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">
+            {% if 'stamp-issued' in message.tags %}
+                <span class="stamp stamp-good" style="transform:rotate(-4deg);">ISSUED</span>
+            {% elif 'stamp-returned' in message.tags %}
+                <span class="stamp stamp-good" style="transform:rotate(-4deg);">RETURNED</span>
+            {% elif 'stamp-rejected' in message.tags %}
+                <span class="stamp stamp-bad" style="transform:rotate(3deg);">REJECTED</span>
+            {% endif %}
+            <span>{{ message }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>
