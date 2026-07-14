@@ -14,10 +14,6 @@ from pathlib import Path
 import os
 import dj_database_url
 
-DEBUG = False
-
-ALLOWED_HOSTS = ['.onrender.com', 'localhost', '127.0.0.1']
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -26,10 +22,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-a!we=#6q7lv2xo6%2fcg@pmk!h7d01xchxhe7rwmm^hlx_&2*^'
+# Reads from the SECRET_KEY environment variable in production (set on Render);
+# falls back to the old dev key when that env var isn't set (local development).
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-a!we=#6q7lv2xo6%2fcg@pmk!h7d01xchxhe7rwmm^hlx_&2*^'
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['.onrender.com', 'localhost', '127.0.0.1']
 
@@ -54,8 +55,17 @@ CLOUDINARY_STORAGE = {
     'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET'),
 }
 
-DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-
+# Django 4.2+ / 6.0 unified storage config.
+# Replaces the old DEFAULT_FILE_STORAGE / STATICFILES_STORAGE settings,
+# which are no longer read by Django and were silently being ignored.
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 
 MIDDLEWARE = [
@@ -82,7 +92,7 @@ TEMPLATES = [
              'django.template.context_processors.request',
              'django.contrib.auth.context_processors.auth',
              'django.contrib.messages.context_processors.messages',
-             'miniapp.context_processors.librarian_stats', 
+             'miniapp.context_processors.librarian_stats',
           ]
         }
 
@@ -137,10 +147,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 STATICFILES_DIR = [os.path.join(BASE_DIR, 'static')]
 
 MEDIA_URL = '/media/'
