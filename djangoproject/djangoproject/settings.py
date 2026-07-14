@@ -137,6 +137,9 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+WHITENOISE_MANIFEST_STRICT = False
+
+
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
