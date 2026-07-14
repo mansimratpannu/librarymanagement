@@ -43,8 +43,8 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'cloudinary_storage',
     'django.contrib.staticfiles',
+    'cloudinary_storage',
     'cloudinary',
     'miniapp',
 ]
@@ -66,12 +66,6 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
-
-# Kept for compatibility: django-cloudinary-storage's collectstatic command
-# still checks this old attribute directly, even though Django itself now
-# reads storage backends from STORAGES above.
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
-
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
