@@ -15,7 +15,7 @@ Home
 
   <div class="eyebrow">On the shelf</div>
   <h4 class="mb-3">Available books</h4>
-  <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3 mb-5 ">
     {% for book in available_books %}
     <div class="col">
       <a href="{% url 'book_detail' id=book.id %}" class="text-decoration-none text-dark">
@@ -38,7 +38,7 @@ Home
 
   <div class="eyebrow">Checked out</div>
   <h4 class="mb-3">Archived / issued books</h4>
-  <div class="row row-cols-1 row-cols-md-3 g-4">
+  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3 mb-5">
     {% for book in archived_books %}
     <div class="col">
       <a href="{% url 'book_detail' id=book.id %}" class="text-decoration-none text-dark">
