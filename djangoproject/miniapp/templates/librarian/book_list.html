@@ -23,10 +23,7 @@
         <td data-label="Author">{{ book.author }}</td>
         <td data-label="ISBN">{{ book.isbn }}</td>
         <td data-label="Availability">
-            <span class="availability-bar-track">
-                <span class="availability-bar-fill{% if book.available_copies == 0 %} low{% endif %}" style="width:{% widthratio book.available_copies book.total_copies 100 %}%;"></span>
-            </span>
-            <span style="font-size:12px; color:#555; margin-left:6px;">{{ book.available_copies }}/{{ book.total_copies }}</span>
+            <span>{{ book.available_copies }}/{{ book.total_copies }}</span>
             {% if book.available_copies == 0 %}
             <span class="low-stock-flag" title="Out of stock">&#9888;</span>
             {% endif %}
