@@ -10,7 +10,7 @@ class StudentCreateForm(forms.Form):
     password = forms.CharField(widget=forms.PasswordInput, help_text='Give this to the student along with their ID')
 
     def clean_student_id(self):
-        student_id = self.cleaned_data['student_id']
+        student_id = self.cleaned_data['student_id'].lower()
         if User.objects.filter(username=student_id).exists():
             raise forms.ValidationError('That student ID is already taken.')
         return student_id
@@ -30,7 +30,7 @@ class StudentEditForm(forms.Form):
         super().__init__(*args, **kwargs)
 
     def clean_student_id(self):
-        student_id = self.cleaned_data['student_id']
+        student_id = self.cleaned_data['student_id'].lower()
         if User.objects.filter(username=student_id).exclude(pk=self.student.user_id).exists():
             raise forms.ValidationError('That student ID is already taken.')
         return student_id
