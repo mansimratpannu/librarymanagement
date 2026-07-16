@@ -12,7 +12,7 @@ from django.db.models import Q, Max
 # Create your views here.
 
 from .models import Book, BookCopy, Student, IssueRecord
-from .forms import BookForm, StudentCreateForm
+from .forms import BookForm, StudentCreateForm, StudentEditForm
 
 DEFAULT_LOAN_DAYS = 14
 
@@ -198,8 +198,13 @@ def librarian_book_delete(request, pk):
 @login_required
 @user_passes_test(is_librarian)
 def librarian_student_list(request):
+    query = request.GET.get('q', '')
     students = Student.objects.all()
-    return render(request, 'librarian/student_list.html', {'students': students})
+    if query:
+        students = students.filter(
+            Q(student_id__icontains=query) | Q(full_name__icontains=query) | Q(contact__icontains=query)
+        )
+    return render(request, 'librarian/student_list.html', {'students': students, 'query': query})
 
 
 @login_required
@@ -226,7 +231,33 @@ def librarian_student_add(request):
             return redirect('librarian_student_list')
     else:
         form = StudentCreateForm()
-    return render(request, 'librarian/student_form.html', {'form': form})
+    return render(request, 'librarian/student_form.html', {'form': form, 'page_title': 'Add student'})
+
+
+@login_required
+@user_passes_test(is_librarian)
+def librarian_student_edit(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+    if request.method == 'POST':
+        form = StudentEditForm(request.POST, student=student)
+        if form.is_valid():
+            student.student_id = form.cleaned_data['student_id']
+            student.full_name = form.cleaned_data['full_name']
+            student.contact = form.cleaned_data.get('contact', '')
+            student.save()
+            student.user.username = form.cleaned_data['student_id']
+            student.user.save()
+            messages.success(request, f'Updated {student.full_name}.')
+            return redirect('librarian_student_list')
+    else:
+        form = StudentEditForm(student=student, initial={
+            'student_id': student.student_id,
+            'full_name': student.full_name,
+            'contact': student.contact,
+        })
+    return render(request, 'librarian/student_form.html', {
+        'form': form, 'page_title': 'Edit student', 'is_edit': True, 'student': student,
+    })
 
 
 # ---- Librarian: issue requests ----

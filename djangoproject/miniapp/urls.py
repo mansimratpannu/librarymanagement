@@ -25,6 +25,7 @@ urlpatterns = [
 # Librarian: manage students
 path('librarian/students/', views.librarian_student_list, name='librarian_student_list'),
 path('librarian/students/add/', views.librarian_student_add, name='librarian_student_add'),
+path('librarian/students/<int:pk>/edit/', views.librarian_student_edit, name='librarian_student_edit'),
 
 
 # Librarian: issue requests
