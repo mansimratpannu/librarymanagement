@@ -34,6 +34,7 @@ path('librarian/students/<int:pk>/delete/', views.librarian_student_delete, name
     path('librarian/requests/<int:pk>/approve/', views.librarian_approve_request, name='librarian_approve_request'),
     path('librarian/requests/<int:pk>/reject/', views.librarian_reject_request, name='librarian_reject_request'),
     path('librarian/requests/<int:pk>/return/', views.librarian_mark_returned, name='librarian_mark_returned'),
+    path('librarian/requests/<int:pk>/due-date/', views.librarian_edit_due_date, name='librarian_edit_due_date'),
     path('librarian/requests/history/', views.librarian_request_history, name='librarian_request_history'),
 ]
 

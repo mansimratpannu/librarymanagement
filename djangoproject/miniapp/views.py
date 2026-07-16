@@ -12,7 +12,7 @@ from django.db.models import Q, Max
 # Create your views here.
 
 from .models import Book, BookCopy, Student, IssueRecord
-from .forms import BookForm, StudentCreateForm, StudentEditForm
+from .forms import BookForm, StudentCreateForm, StudentEditForm, DueDateForm
 
 DEFAULT_LOAN_DAYS = 14
 
@@ -384,6 +384,20 @@ def librarian_mark_returned(request, pk):
         return redirect('librarian_issue_requests')
     return render(request, 'librarian/return_confirm.html', {'record': record})
 
+
+@login_required
+@user_passes_test(is_librarian)
+def librarian_edit_due_date(request, pk):
+    record = get_object_or_404(IssueRecord, pk=pk, status='issued')
+    if request.method == 'POST':
+        form = DueDateForm(request.POST, instance=record)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f'Due date for "{record.book.title}" updated to {record.due_date}.')
+            return redirect('librarian_request_history')
+    else:
+        form = DueDateForm(instance=record)
+    return render(request, 'librarian/edit_due_date.html', {'form': form, 'record': record})
 
 
 @login_required

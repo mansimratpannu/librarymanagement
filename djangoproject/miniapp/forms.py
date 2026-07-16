@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import Book
+from .models import Book, IssueRecord
 
 
 class StudentCreateForm(forms.Form):
@@ -34,6 +34,13 @@ class StudentEditForm(forms.Form):
         if User.objects.filter(username=student_id).exclude(pk=self.student.user_id).exists():
             raise forms.ValidationError('That student ID is already taken.')
         return student_id
+
+
+class DueDateForm(forms.ModelForm):
+    class Meta:
+        model = IssueRecord
+        fields = ['due_date']
+        widgets = {'due_date': forms.DateInput(attrs={'type': 'date'})}
 
 
 class BookForm(forms.ModelForm):

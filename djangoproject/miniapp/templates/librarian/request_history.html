@@ -31,6 +31,7 @@
         <td data-label="Actions">
             {% if record.status == 'issued' %}
             <a href="{% url 'librarian_mark_returned' record.pk %}" class="btn btn-primary">Mark Returned</a>
+            <a href="{% url 'librarian_edit_due_date' record.pk %}" class="btn btn-secondary">Change due date</a>
             {% endif %}
         </td>
     </tr>
