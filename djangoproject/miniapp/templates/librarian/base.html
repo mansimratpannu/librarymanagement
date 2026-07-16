@@ -20,7 +20,7 @@
         }
         .logout-form { margin-left:12px; }
         main { padding:24px; max-width:1000px; margin:0 auto; }
-        .stats-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+        .stats-strip { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:24px; }
         .stat-card { background:#fff; color:#222; border-radius:8px; padding:14px 18px; }
         .stat-label { font-size:12px; color:#777; text-transform:uppercase; letter-spacing:0.04em; }
         .stat-value { font-size:22px; font-weight:bold; }
@@ -40,7 +40,9 @@
         .messages .error { background:#fee2e2; color:#991b1b; }
         .badge { padding:2px 8px; border-radius:10px; font-size:12px; }
         .badge-available { background:#d1fae5; color:#065f46; }
-        .badge-issued { background:#fee2e2; color:#991b1b; }
+        .badge-requested { background:#fef3c7; color:#92400e; }
+        .badge-reserved { background:#e0e7ff; color:#3730a3; }
+        .badge-issued { background:#dbeafe; color:#1e40af; }
         .badge-returned { background:#e5e3da; color:#333; }
         .badge-rejected { background:#fee2e2; color:#991b1b; }
         .stamp {
@@ -127,10 +129,6 @@
         <div class="stat-card">
             <div class="stat-label">Total books</div>
             <div class="stat-value">{{ total_books_count }}</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-label">Copies available</div>
-            <div class="stat-value">{{ available_copies_count }}</div>
         </div>
         <div class="stat-card stat-overdue">
             <div class="stat-label">Overdue</div>

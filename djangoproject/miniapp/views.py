@@ -246,8 +246,17 @@ def librarian_student_edit(request, pk):
             student.contact = form.cleaned_data.get('contact', '')
             student.save()
             student.user.username = form.cleaned_data['student_id']
+            new_password = form.cleaned_data.get('new_password')
+            if new_password:
+                student.user.set_password(new_password)
             student.user.save()
-            messages.success(request, f'Updated {student.full_name}.')
+            if new_password:
+                messages.success(
+                    request,
+                    f'Updated {student.full_name}. New password: {new_password} — share this with them directly.'
+                )
+            else:
+                messages.success(request, f'Updated {student.full_name}.')
             return redirect('librarian_student_list')
     else:
         form = StudentEditForm(student=student, initial={
@@ -257,6 +266,28 @@ def librarian_student_edit(request, pk):
         })
     return render(request, 'librarian/student_form.html', {
         'form': form, 'page_title': 'Edit student', 'is_edit': True, 'student': student,
+    })
+
+
+@login_required
+@user_passes_test(is_librarian)
+def librarian_student_delete(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+    active_count = student.user.issue_records.filter(status__in=['issued', 'requested', 'reserved']).count()
+    if request.method == 'POST':
+        if active_count:
+            messages.error(
+                request,
+                f'Cannot delete {student.full_name} — they have {active_count} active issue(s)/reservation(s). '
+                f'Resolve those first.'
+            )
+            return redirect('librarian_student_list')
+        name = student.full_name
+        student.user.delete()
+        messages.success(request, f'Deleted {name}.')
+        return redirect('librarian_student_list')
+    return render(request, 'librarian/student_confirm_delete.html', {
+        'student': student, 'active_count': active_count,
     })
 
 

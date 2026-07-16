@@ -20,6 +20,10 @@ class StudentEditForm(forms.Form):
     student_id = forms.CharField(max_length=20, label='Student ID (this becomes their username)')
     full_name = forms.CharField(max_length=200)
     contact = forms.CharField(max_length=100, required=False)
+    new_password = forms.CharField(
+        widget=forms.PasswordInput, required=False,
+        help_text='Leave blank to keep their current password.'
+    )
 
     def __init__(self, *args, student=None, **kwargs):
         self.student = student

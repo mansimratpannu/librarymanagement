@@ -25,6 +25,10 @@ class Book(models.Model):
     def available_copies(self):
         return self.copies.filter(status='available').count()
 
+    @property
+    def issued_copies(self):
+        return self.copies.filter(status='issued').count()
+
 
 class BookCopy(models.Model):
     STATUS_CHOICES = [

@@ -23,6 +23,7 @@
         <td data-label="Contact">{{ student.contact|default:"—" }}</td>
         <td data-label="Actions">
             <a href="{% url 'librarian_student_edit' student.pk %}" class="btn btn-secondary">Edit</a>
+            <a href="{% url 'librarian_student_delete' student.pk %}" class="btn btn-danger">Delete</a>
         </td>
     </tr>
     {% empty %}
