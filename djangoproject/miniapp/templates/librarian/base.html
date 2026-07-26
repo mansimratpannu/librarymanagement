@@ -2,56 +2,95 @@
 <html>
 <head>
     <title>{% block title %}Librarian{% endblock %} - Library Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; background:#1a1a1a; color:#eee; margin:0; }
-        header { background:#f4f4f4; color:#222; padding:16px 24px 0; }
+        :root {
+            --paper: #F6F1E7;
+            --card: #FFFDF8;
+            --ink: #2B2419;
+            --line: #D8CBB0;
+            --muted: #7A6B52;
+            --eyebrow: #8A6D4A;
+            --good-border: #6B7F5E;
+            --good-text: #4A5C3E;
+            --warn-border: #A05C42;
+            --warn-text: #7A4531;
+            --wait-border: #5C6B7A;
+            --wait-text: #445162;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background:var(--paper); color:var(--ink); margin:0; }
+        h1, h2, .serif { font-family: 'Source Serif 4', Georgia, serif; font-weight:700; letter-spacing:0.01em; }
+
+        header { background:var(--paper); color:var(--ink); border-bottom:2px solid var(--ink); padding:20px 32px 0; }
         header h1 { margin:0; font-size:22px; padding-bottom:16px; }
         .header-top { display:flex; justify-content:space-between; align-items:center; }
-        nav.tabs { display:flex; gap:2px; }
+        nav.tabs { display:flex; gap:4px; }
         nav.tabs a {
-            font-size:14px; font-weight:bold; color:#555; text-decoration:none;
-            background:#e4e4e4; padding:8px 18px; border-radius:6px 6px 0 0;
+            font-family:'Inter', sans-serif; font-size:14px; font-weight:600; color:var(--muted); text-decoration:none;
+            padding:8px 16px; border-bottom:2px solid transparent; margin-bottom:-2px;
             display:flex; align-items:center; gap:6px;
         }
-        nav.tabs a.active { background:#fff; color:#222; }
+        nav.tabs a.active, nav.tabs a:hover { color:var(--ink); border-bottom-color:var(--ink); }
         .tab-badge {
-            background:#dc2626; color:#fff; font-size:10px; border-radius:8px;
+            background:var(--warn-border); color:var(--paper); font-size:10px; border-radius:8px;
             padding:1px 6px; font-weight:bold;
         }
         .logout-form { margin-left:12px; }
         main { padding:24px; max-width:1000px; margin:0 auto; }
+
         .stats-strip { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:24px; }
-        .stat-card { background:#fff; color:#222; border-radius:8px; padding:14px 18px; }
-        .stat-label { font-size:12px; color:#777; text-transform:uppercase; letter-spacing:0.04em; }
-        .stat-value { font-size:22px; font-weight:bold; }
-        .stat-overdue .stat-value, .stat-overdue .stat-label { color:#dc2626; }
-        table { width:100%; border-collapse:collapse; background:#fff; color:#222; border-radius:8px; overflow:hidden; }
-        th, td { padding:10px 14px; text-align:left; border-bottom:1px solid #ddd; }
-        th { background:#eee; }
-        .btn { display:inline-block; padding:6px 12px; border-radius:4px; text-decoration:none; font-size:14px; border:none; cursor:pointer; }
-        .btn-primary { background:#2a2a2a; color:#fff; }
-        .btn-danger { background:#dc2626; color:#fff; }
-        .btn-secondary { background:#555; color:#fff; }
-        form input, form textarea, form select { width:100%; padding:8px; margin:6px 0 14px; border-radius:4px; border:1px solid #ccc; box-sizing:border-box; }
-        .card { background:#fff; color:#222; padding:24px; border-radius:8px; }
+        .stat-card { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:3px; padding:14px 18px; }
+        .stat-label { font-size:12px; color:var(--eyebrow); text-transform:uppercase; letter-spacing:0.08em; font-weight:500; }
+        .stat-value { font-family:'Source Serif 4', Georgia, serif; font-size:22px; font-weight:bold; }
+        .stat-overdue { border-color:var(--warn-border); }
+        .stat-overdue .stat-value, .stat-overdue .stat-label { color:var(--warn-text); }
+
+        table { width:100%; border-collapse:collapse; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:3px; overflow:hidden; }
+        th, td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); }
+        th { background:transparent; font-family:'Inter', sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); font-weight:600; }
+
+        .btn { display:inline-block; padding:6px 14px; border-radius:2px; text-decoration:none; font-size:14px; font-weight:500; font-family:'Inter', sans-serif; border:1.5px solid transparent; cursor:pointer; }
+        .btn-primary { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+        .btn-primary:hover { background:#453B29; border-color:#453B29; }
+        .btn-secondary { background:transparent; color:var(--ink); border-color:var(--ink); }
+        .btn-secondary:hover { background:var(--ink); color:var(--paper); }
+        .btn-danger { background:var(--warn-border); border-color:var(--warn-border); color:var(--card); }
+        .btn-danger:hover { background:var(--warn-text); border-color:var(--warn-text); }
+
+        form input, form textarea, form select {
+            width:100%; padding:8px; margin:6px 0 14px; border-radius:2px;
+            border:1.5px solid var(--line); background:var(--card); color:var(--ink); box-sizing:border-box;
+            font-family:'Inter', sans-serif;
+        }
+        form input:focus, form textarea:focus, form select:focus { outline:none; border-color:var(--ink); }
+        .card { background:var(--card); color:var(--ink); border:1px solid var(--line); padding:24px; border-radius:3px; }
+
         .messages { list-style:none; padding:0; }
-        .messages li { padding:10px; border-radius:4px; margin-bottom:10px; display:flex; align-items:center; gap:12px; }
-        .messages .success { background:#d1fae5; color:#065f46; }
-        .messages .error { background:#fee2e2; color:#991b1b; }
-        .badge { padding:2px 8px; border-radius:10px; font-size:12px; }
-        .badge-available { background:#d1fae5; color:#065f46; }
-        .badge-requested { background:#fef3c7; color:#92400e; }
-        .badge-reserved { background:#e0e7ff; color:#3730a3; }
-        .badge-issued { background:#dbeafe; color:#1e40af; }
-        .badge-returned { background:#e5e3da; color:#333; }
-        .badge-rejected { background:#fee2e2; color:#991b1b; }
+        .messages li { padding:10px 14px; border-radius:3px; margin-bottom:10px; display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); }
+        .messages .success { color:var(--good-text); border-color:var(--good-border); }
+        .messages .error { color:var(--warn-text); border-color:var(--warn-border); }
+
+        .badge {
+            font-family:'Inter', sans-serif; font-size:11px; font-weight:600; letter-spacing:0.04em;
+            padding:3px 10px; border-radius:2px; display:inline-block; background:transparent;
+        }
+        .badge-available { border:1.5px solid var(--good-border); color:var(--good-text); transform:rotate(-3deg); }
+        .badge-requested { border:1.5px solid var(--eyebrow); color:var(--eyebrow); transform:rotate(-2deg); }
+        .badge-reserved { border:1.5px solid var(--wait-border); color:var(--wait-text); transform:rotate(2deg); }
+        .badge-issued { border:1.5px solid var(--good-border); color:var(--good-text); transform:rotate(-2deg); }
+        .badge-returned { border:1.5px solid var(--muted); color:var(--muted); transform:rotate(1deg); }
+        .badge-rejected { border:1.5px solid var(--warn-border); color:var(--warn-text); transform:rotate(3deg); }
+
         .stamp {
-            font-size:11px; font-weight:bold; letter-spacing:0.04em; padding:3px 10px;
+            font-family:'Inter', sans-serif; font-size:11px; font-weight:bold; letter-spacing:0.04em; padding:3px 10px;
             border-radius:2px; display:inline-block; flex-shrink:0;
         }
-        .stamp-good { border:2px solid #4a7856; color:#4a7856; }
-        .stamp-bad { border:2px solid #a05c42; color:#a05c42; }
-        .low-stock-flag { color:#dc2626; margin-left:4px; }
+        .stamp-good { border:2px solid var(--good-border); color:var(--good-text); }
+        .stamp-bad { border:2px solid var(--warn-border); color:var(--warn-text); }
+        .low-stock-flag { color:var(--warn-text); margin-left:4px; }
 
 
 
@@ -82,35 +121,29 @@
     td::before {
         content: attr(data-label);
         font-weight:bold;
-        color:#777;
+        color:var(--muted);
         margin-right:12px;
         flex-shrink:0;
     }
     tr {
-        border-bottom:2px solid #ddd;
+        border-bottom:2px solid var(--line);
         padding:8px 0;
-        background:#fff;
+        background:var(--card);
         margin-bottom:8px;
-        border-radius:6px;
+        border-radius:3px;
     }
     .btn { font-size:13px; padding:6px 10px; }
 }
     </style>
-
-
-
-
-
-
 </head>
 <body>
 <header>
     <div class="header-top">
-        <h1>Library Management System &mdash; Librarian</h1>
+        <h1 class="serif">Library Management System &mdash; Librarian</h1>
         <div style="display:flex; align-items:center;">
             <form method="post" action="{% url 'logout' %}" class="logout-form">
                 {% csrf_token %}
-                <button type="submit" style="background:none; border:none; color:#333; font-weight:bold; font-size:inherit; cursor:pointer; padding:0;">Log out</button>
+                <button type="submit" style="background:none; border:none; color:var(--ink); font-weight:bold; font-size:inherit; cursor:pointer; padding:0;">Log out</button>
             </form>
         </div>
     </div>
