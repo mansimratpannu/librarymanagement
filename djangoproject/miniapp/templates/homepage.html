@@ -15,13 +15,15 @@ Home
 
   <div class="eyebrow">On the shelf</div>
   <h4 class="mb-3">Available books</h4>
-  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3 mb-5 ">
+  <div class="row row-cols-2 row-cols-md-4 row-cols-lg-5 g-3 mb-5">
     {% for book in available_books %}
     <div class="col">
       <a href="{% url 'book_detail' id=book.id %}" class="text-decoration-none text-dark">
         <div class="card h-100">
           {% if book.photo %}
-          <img src="{{ book.photo.url }}" class="card-img-top" alt="{{ book.title }}">
+          <img src="{{ book.photo.url }}" class="card-img-top" alt="Cover of {{ book.title }}" style="height:230px;object-fit:contain;background:#f5f1e8;">
+          {% else %}
+          <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg?default=false" class="card-img-top" alt="Cover of {{ book.title }}" style="height:230px;object-fit:contain;background:#f5f1e8;" loading="lazy">
           {% endif %}
           <div class="card-body">
             <h5 class="card-title">{{ book.title }}</h5>
@@ -44,7 +46,9 @@ Home
       <a href="{% url 'book_detail' id=book.id %}" class="text-decoration-none text-dark">
         <div class="card h-100">
           {% if book.photo %}
-          <img src="{{ book.photo.url }}" class="card-img-top" alt="{{ book.title }}" style="filter:grayscale(0.6);opacity:0.85;">
+          <img src="{{ book.photo.url }}" class="card-img-top" alt="Cover of {{ book.title }}" style="height:230px;object-fit:contain;background:#f5f1e8;filter:grayscale(0.6);opacity:0.85;">
+          {% else %}
+          <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg?default=false" class="card-img-top" alt="Cover of {{ book.title }}" style="height:230px;object-fit:contain;background:#f5f1e8;filter:grayscale(0.6);opacity:0.85;" loading="lazy">
           {% endif %}
           <div class="card-body">
             <h5 class="card-title">{{ book.title }}</h5>
